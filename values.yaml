@@ -135,3 +135,14 @@ config:
             - name: nvidia.com/gpu
               replicas: 14
   default: default
+
+# The chart default is no resources: BestEffort and unbounded (homelab#465).
+# The chart applies this to nvidia-device-plugin-ctr (and the MPS daemon's
+# ctr) only; its sidecars take no resources from any value. 14-day peak
+# (2026-12-08) 42Mi, CPU p99 under 1m. No CPU limit (D-022).
+resources:
+  requests:
+    cpu: 10m
+    memory: 64Mi
+  limits:
+    memory: 128Mi

@@ -20,6 +20,9 @@ on:
       - 'values.yaml'
       - '.github/workflows/helm-validate.yaml'
 
+permissions:
+  contents: read
+
 jobs:
   helm:
     # <repo>-helm-runner (arc-isolated tier) mounts the read-only argocd-projects
